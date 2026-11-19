@@ -1,0 +1,14 @@
+{
+  "cusum_arl0_days": 325.2,
+  "cusum_wasted_counts_per_week": 34.4,
+  "bh_fdr_vs_top250_note": "At alpha=0.05 across 1,600 SKUs, naive testing flags 80 false alarms/day under global null. Benjamini-Hochberg controls expected false discovery proportion, but with a fixed 250-SKU labour budget, ranking by calibrated Expected Dollar Value dominates p-value thresholding.",
+  "brier_score_uncalibrated": 0.2931,
+  "brier_score_calibrated": 0.2771,
+  "top50_schedule_jaccard_overlap": 0.299,
+  "quadrant_counts": {
+    "Intermittent": 913,
+    "Smooth": 282,
+    "Erratic": 243,
+    "Lumpy": 162
+  }
+}

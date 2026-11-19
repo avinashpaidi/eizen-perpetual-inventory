@@ -1,0 +1,21 @@
+# Solution Limitations and Known Weaknesses (`LIMITATIONS.md`)
+
+## 1. Data Generation and Simulator Assumptions
+* **Synthetic Error Layer vs. Real Audit Logs:** Because public retail datasets (such as M5 or Favorita) do not contain ground-truth physical shelf counts, the 8 discrepancy mechanisms (bursty theft, cashier mis-scans, receiving errors, spoilage, and misplaced stock) are generated from parametric rules. Real stores exhibit stronger cross-SKU correlations—for example, a single careless receiving clerk or a broken freezer affecting an entire bay simultaneously.
+* **Simplified Replenishment Logic:** The simulator triggers reorders strictly when book stock (`SOH`) falls below a static reorder point on even-numbered days. Real enterprise ERP systems use dynamic safety stocks, vendor minimum order quantities, and lead-time variability that interact with phantom inventory in more complex ways.
+* **Partial Backroom Recovery Model:** When a cycle count occurs, our simulator assumes associates recover a fixed 75% of misplaced backroom items. In real stores, recovery depends heavily on backroom organization, associate experience, and whether the item was misplaced in another customer aisle rather than the backroom.
+
+## 2. Statistical and Machine Learning Limitations
+* **Offline Debiasing Relies on Overlap:** Our Inverse Propensity Weighting (IPW) and compliance-count corrections assume the legacy ABC policy and 90-day compliance timer provide sufficient coverage across all SKU types. If a real retailer systematically exempted certain locked or bulky SKUs from historical counts, offline models would still suffer from zero-overlap extrapolation bias.
+* **No Computer Vision or Sensor Signals:** The prediction models rely solely on tabular POS, receipt, and audit logs. As shown in our Module 02 identification analysis, three consecutive zero-sale days on a slow-moving item cannot be separated cleanly from true zero demand without physical shelf signals (such as shelf cameras, weight mats, or e-commerce pick-failure logs).
+* **Post-Hoc Calibration Drift:** Isotonic regression improves probability calibration on stationary validation splits, but sudden regime shifts (such as the Day 400 Health & Beauty theft wave) cause temporary under-prediction until enough new cycle-count labels arrive.
+
+## 3. Valuation and Optimisation Simplifications
+* **Myopic 7-Day Expected Value (No Explore/Exploit Term):** Our objective function $v_{i,d}$ values each count purely by expected immediate dollar recovery. It does not explicitly include an information-gain term (such as a Whittle index in a restless multi-armed bandit) to reward counting high-uncertainty SKUs that would improve future model accuracy.
+* **Static Persistence Window Approximation:** Expected days until self-correction ($\Delta T^{\text{persist}}_i$) is approximated using book stock divided by average daily demand, capped at 45 days. A tighter formulation would couple count timing directly to the exact arrival date of the next scheduled warehouse truck.
+* **Flat Intra-Aisle Travel Time:** Walking between SKUs inside the same aisle is absorbed into the per-SKU count duration ($\tau_i$), while entering an aisle incurs a flat 4-minute setup penalty ($\sigma_a$). In large-format stores with 60-foot aisles, walking from one end of an aisle to the other adds non-trivial travel variance.
+* **Fixed Consumer Stockout Parameters:** Substitution (45%) and basket abandonment (9%) rates are held constant across categories and times of day rather than learned from household-level basket data.
+
+## 4. Production and Scale Trade-Offs
+* **Distillation Accuracy Loss at 2,000 Stores:** Running full Temporal Fusion Transformer inference across 1.12 billion store-SKU-horizon rows daily is cost-prohibitive compared to distilling into LightGBM. Distillation recovers most of the lift at a fraction of the compute cost, but loses per-SKU temporal attention weights used for store-manager explainability.
+* **Human Compliance Risk:** The scheduler assumes associates physically verify shelf stock whenever assigned. In practice, time-pressured workers may "pencil-whip" (mark counts complete without counting), requiring anomaly monitoring on zero-variance count streaks.

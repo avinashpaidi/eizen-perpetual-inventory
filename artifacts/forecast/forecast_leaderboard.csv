@@ -1,0 +1,6 @@
+Model,MAE (True Demand),RMSE (True Demand),Mean Bias (All Days),Mean Bias (Phantom Gap Days)
+Seasonal Naive (Lag-7),2.7332,5.5288,-1.0227,-0.7347
+Exponential Moving Avg (ETS),2.2868,4.9074,-1.0241,-0.7393
+Croston SBA,2.2917,4.9547,-1.1296,-0.7947
+LightGBM (Naive Censored),2.2946,4.9154,-0.9939,-0.652
+LightGBM (Censoring-Aware),2.3433,4.9756,-0.9748,-0.5348

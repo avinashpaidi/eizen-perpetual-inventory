@@ -1,0 +1,23 @@
+seed: 42
+store_id: "STORE_0001"
+n_days: 730
+n_aisles: 16
+compliance_days: 90
+
+# Regime shifts to test drift detection in Module 07
+regimes:
+  hba_shrink_wave_day: 400
+  hba_shrink_multiplier: 2.2
+  receiving_process_change_day: 550
+  receiving_error_multiplier: 0.45
+
+# Ablation switches (set to false to isolate individual mechanisms)
+mechanisms:
+  pos_misscan: true
+  theft_compound: true
+  receiving_error: true
+  spoilage_unrecorded: true
+  misplaced_stock: true
+  return_error: true
+  transfer_ecom_pick: true
+  dsd_off_system: true

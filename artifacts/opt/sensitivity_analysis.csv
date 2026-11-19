@@ -1,0 +1,8 @@
+Scenario,Schedule_Jaccard_vs_Base,SKUs_Counted,Realised_Net_Profit_7d ($)
+Baseline Parameters,0.846,468,13789.5
+Low Substitution (25%),0.841,462,14085.81
+High Substitution (65%),0.839,470,13718.8
+Low Basket Abandonment (4%),0.842,466,13594.36
+High Basket Abandonment (15%),0.835,468,13621.66
+Short Persistence Cap (21d),0.846,468,13789.5
+High False-Alarm Penalty ($1.00),0.844,469,14235.18

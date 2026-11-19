@@ -1,0 +1,33 @@
+{
+  "solver_status": "FEASIBLE",
+  "solve_time_seconds": 12.691,
+  "optimality_gap_pct": 10.931,
+  "total_skus_scheduled": 455,
+  "compliance_skus_included": 70,
+  "total_aisle_visits": 149,
+  "avg_items_per_aisle_visit": 3.05,
+  "milp_crosscheck": {
+    "milp_day1_net_value_usd": 1846.49,
+    "milp_day1_skus": 87,
+    "milp_day1_aisles": 7
+  },
+  "day1_tsp_aisle_route": [
+    "BACKROOM",
+    "AISLE_03",
+    "AISLE_05",
+    "AISLE_07",
+    "AISLE_09",
+    "AISLE_11",
+    "AISLE_13",
+    "AISLE_15",
+    "AISLE_16",
+    "AISLE_14",
+    "AISLE_12",
+    "AISLE_10",
+    "AISLE_08",
+    "AISLE_06",
+    "AISLE_04",
+    "BACKROOM"
+  ],
+  "day1_tsp_walk_mins": 11.2
+}

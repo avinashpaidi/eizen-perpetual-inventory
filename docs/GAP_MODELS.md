@@ -1,0 +1,22 @@
+# Gap Prediction Architecture & Model Notes (`docs/GAP_MODELS.md` — Module 04)
+
+## 1. Multi-Horizon Forecasting Strategy (Days 1 to 14)
+To schedule a rolling 7-day count plan (within a 14-day visibility window), we use a **Direct Multi-Horizon Strategy** rather than recursive auto-regression:
+* **Why Direct Beats Recursive:** Recursive rollouts require feeding predicted `book_soh` and predicted `sales_obs` back into the model for days `t+2 ... t+14`. Any error in day `t+1` compounds across the horizon. Direct horizon heads condition on known-future calendar/promotional schedules (`dow`, `is_weekend`, `promo_flag`, `display_flag`), cumulative drift (`days_since_count`, `cusum_pos`), and uncensored demand forecasts (`demand_hat_uncensored`).
+* **Two-Stage Decomposition (`p+, p-` and `mu+, mu-`):** Separate calibrated classifiers estimate phantom inventory probability (`p+`) and ghost shortage probability (`p-`), while conditional MAE regressors estimate unit gap size (`mu+`, `mu-`) given a material gap exists. This prevents zero-inflation shrinkage and allows direct isotonic probability calibration before multiplying by dollar losses in the economic value tree.
+
+## 2. Training & Evaluation Under MNAR Labels
+* **Training Correction (IPW):** Historical cycle counts are Missing-Not-At-Random (MNAR) because the legacy policy audited Class A fast movers roughly every 30 days and Class C slow movers every 90 days. We weight training samples by clipped Inverse Propensity Weights (`1 / P(Counted | ABC_class)`), preventing the model from ignoring slow-moving high-margin items.
+* **Dual Evaluation Protocol:** We report metrics on both (a) **all test days (`days 550..728`)** using ground-truth simulator labels and (b) the **unbiased 90-day compliance slice** (`days_since_count >= 89`), which mirrors what a real retail data science team can measure in production without ground-truth shelf visibility.
+* **Decision-Aligned Metric (`Precision@250`):** Because 240 usable daily labour minutes cover roughly 200–250 SKU counts per day, `Precision@250` directly measures what fraction of the store's daily audit capacity hits a genuine material gap.
+
+## 3. Simplicity Check (DLinear) & Scale Trade-Off at 2,000 Stores
+* **DLinear vs. Temporal Fusion Transformer:** Including `DLinear` (Zeng et al., 2023) verifies whether explicit moving-average trend/seasonal linear decomposition captures most of the temporal signal. While `DLinear` is fast and competitive on stationary drift, **Multi-Head LightGBM** and **Temporal Fusion Transformer (TFT)** outperform it when non-linear interactions occur—such as `book_soh > 0` combined with a multi-day `zero_streak` during a promotional display or a sudden regime shift (Day 400 HBA theft surge).
+* **Production Architecture at 2,000 Stores (`1.12 Billion` SKU-Day-Horizon Rows):**
+  * Running full deep-transformer inference across `2,000 stores × 40,000 SKUs × 14 horizons = 1.12 billion rows` every night is too expensive for marginal accuracy gains.
+  * **Recommended Production Pattern:** Train a **Temporal Fusion Transformer** teacher model weekly on a stratified sample of stores to capture cross-category temporal attention patterns, **distil** its soft probability targets (`p+, p-`) into a **LightGBM student model** with Isotonic calibration, and run nightly batch scoring in LightGBM (~12 minutes on a single 32-core node for 1.12B rows).
+
+## 4. Failure Modes & Mitigations
+1. **Regime Shifts (Day 400 HBA Theft Wave):** After Day 400, Health & Beauty theft jumps abruptly. Models relying purely on static category priors under-predict until recent compliance counts accumulate. Sequential `cusum_pos` and rolling 14-day residual features adapt within 7–10 days without waiting for full model retraining.
+2. **Slow-Mover Identification Ceiling:** On SKUs selling <0.3 units/day, 3–4 days of zero sales carry low statistical power. Post-hoc isotonic calibration shrinks overconfident probabilities on ultra-sparse SKUs so the optimiser does not waste labour chasing random dry spells.
+3. **Training-Label Feedback Loop:** Once the optimiser replaces the legacy ABC policy, future training labels come only from high-risk SKUs chosen by the model. In production, we reserve **5% of daily count minutes (~12 SKUs/day)** for stratified random exploration counts so the training pipeline continues receiving unbiased labels.

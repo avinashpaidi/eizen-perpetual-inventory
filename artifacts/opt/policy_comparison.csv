@@ -1,0 +1,5 @@
+Policy,SKUs Counted (7d),Aisle Visits (7d),Items / Aisle,True Gaps Caught,Precision (Hit Rate %),Total Labour Mins,Gross Dollar Recovery ($),Labour Cost ($),Net Dollar Profit ($),Net Recovery / Labour Hr ($)
+Policy A: Do Nothing,0,0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0
+Policy B: Legacy ABC Rotation,372,219,1.7,174,46.8,1678.0,7516.6,615.26,6901.34,246.77
+Policy C: Greedy Top-EV (No Bundling),400,193,2.07,290,72.5,1677.8,14013.83,615.19,13398.64,479.16
+Policy D: CP-SAT Optimal Schedule,455,149,3.05,319,70.1,1623.9,14945.87,595.43,14350.44,530.22

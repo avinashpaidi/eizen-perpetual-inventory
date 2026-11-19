@@ -1,0 +1,11 @@
+Category,Mean Daily Sales,Variance,Dispersion (Var/Mean),Observed Zero %,Poisson Expected Zero %,Selected Likelihood
+Bakery,3.601,18.696,5.19,32.7,2.7,Zero-Inflated / Hurdle NB
+Beverages,2.606,14.976,5.75,46.1,7.4,Zero-Inflated / Hurdle NB
+Dairy & Eggs,2.892,13.571,4.69,34.7,5.5,Zero-Inflated / Hurdle NB
+Fresh Produce,2.974,14.259,4.79,37.2,5.1,Zero-Inflated / Hurdle NB
+Frozen,2.053,10.687,5.21,52.9,12.8,Zero-Inflated / Hurdle NB
+Health & Beauty,1.65,10.774,6.53,64.2,19.2,Zero-Inflated / Hurdle NB
+Household & Cleaning,1.71,11.63,6.8,60.9,18.1,Zero-Inflated / Hurdle NB
+Meat & Seafood,3.171,19.291,6.08,41.8,4.2,Zero-Inflated / Hurdle NB
+Packaged Grocery,1.485,9.344,6.29,64.4,22.6,Zero-Inflated / Hurdle NB
+Snacks & Confectionery,2.754,16.658,6.05,46.3,6.4,Zero-Inflated / Hurdle NB

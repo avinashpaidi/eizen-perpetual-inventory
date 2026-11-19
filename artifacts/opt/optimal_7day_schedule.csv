@@ -1,0 +1,456 @@
+plan_day,sku_id,category,aisle_id,worker_id,worker_name,count_time_mins,expected_gross_usd,compliance_forced
+3,SKU_0001,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,1.9,3.94,False
+3,SKU_0002,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.0,12.35,False
+3,SKU_0003,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,1.8,14.5,False
+6,SKU_0006,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.5,18.87,False
+3,SKU_0007,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.0,12.91,False
+3,SKU_0010,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,1.9,4.89,False
+6,SKU_0011,Fresh Produce,AISLE_01,ASSOC_1,Senior Lead,2.3,6.43,False
+6,SKU_0012,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.4,9.99,False
+5,SKU_0013,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.2,10.59,False
+6,SKU_0014,Fresh Produce,AISLE_01,ASSOC_1,Senior Lead,2.7,9.47,False
+5,SKU_0017,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,1.8,10.31,False
+3,SKU_0018,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,1.9,10.11,False
+3,SKU_0026,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,1.9,6.64,False
+3,SKU_0028,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.9,2.48,True
+3,SKU_0032,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,1.6,12.71,False
+7,SKU_0033,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,1.9,6.85,False
+5,SKU_0034,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.1,26.98,True
+3,SKU_0038,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.5,7.37,False
+3,SKU_0041,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.9,4.92,False
+3,SKU_0044,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.3,4.78,True
+3,SKU_0045,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.5,6.24,False
+3,SKU_0048,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.0,10.2,False
+2,SKU_0051,Fresh Produce,AISLE_01,ASSOC_3,Floor Associate,1.8,16.27,False
+2,SKU_0052,Fresh Produce,AISLE_02,ASSOC_1,Senior Lead,2.0,9.62,False
+7,SKU_0055,Fresh Produce,AISLE_01,ASSOC_1,Senior Lead,2.3,18.02,False
+3,SKU_0059,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,1.9,7.16,False
+7,SKU_0060,Fresh Produce,AISLE_02,ASSOC_1,Senior Lead,1.8,10.56,False
+3,SKU_0066,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.5,13.78,False
+6,SKU_0067,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,1.7,16.24,False
+3,SKU_0068,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.0,12.94,False
+5,SKU_0073,Fresh Produce,AISLE_02,ASSOC_3,Floor Associate,1.8,24.16,False
+3,SKU_0077,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.3,1.93,False
+3,SKU_0081,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.2,9.41,False
+7,SKU_0083,Fresh Produce,AISLE_02,ASSOC_1,Senior Lead,2.2,17.93,False
+3,SKU_0084,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,3.0,9.37,False
+3,SKU_0085,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,1.9,19.44,True
+3,SKU_0090,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.7,8.12,False
+3,SKU_0093,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.2,12.01,False
+6,SKU_0094,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.6,23.98,False
+3,SKU_0095,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,3.0,9.55,False
+3,SKU_0097,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,3.0,7.61,False
+7,SKU_0099,Fresh Produce,AISLE_01,ASSOC_1,Senior Lead,2.4,13.41,False
+2,SKU_0101,Fresh Produce,AISLE_02,ASSOC_1,Senior Lead,2.0,19.37,False
+3,SKU_0102,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.2,6.27,False
+3,SKU_0105,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.6,19.52,False
+7,SKU_0111,Fresh Produce,AISLE_01,ASSOC_1,Senior Lead,2.3,14.18,False
+3,SKU_0112,Fresh Produce,AISLE_02,ASSOC_2,Inventory Spec,2.3,12.7,False
+7,SKU_0118,Fresh Produce,AISLE_02,ASSOC_3,Floor Associate,2.4,17.46,False
+3,SKU_0119,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.8,-0.16,True
+3,SKU_0120,Fresh Produce,AISLE_01,ASSOC_2,Inventory Spec,2.0,5.95,False
+5,SKU_0123,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,1.4,9.96,False
+5,SKU_0124,Dairy & Eggs,AISLE_03,ASSOC_3,Floor Associate,1.2,22.72,False
+5,SKU_0125,Dairy & Eggs,AISLE_03,ASSOC_3,Floor Associate,1.2,10.1,False
+7,SKU_0128,Dairy & Eggs,AISLE_03,ASSOC_2,Inventory Spec,1.8,14.77,False
+7,SKU_0137,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,1.0,32.99,False
+4,SKU_0138,Dairy & Eggs,AISLE_03,ASSOC_3,Floor Associate,1.1,12.01,True
+3,SKU_0141,Dairy & Eggs,AISLE_04,ASSOC_3,Floor Associate,1.2,7.58,False
+7,SKU_0143,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,1.8,11.99,False
+2,SKU_0145,Dairy & Eggs,AISLE_03,ASSOC_1,Senior Lead,1.6,10.75,False
+7,SKU_0146,Dairy & Eggs,AISLE_03,ASSOC_3,Floor Associate,1.6,14.15,False
+2,SKU_0147,Dairy & Eggs,AISLE_03,ASSOC_2,Inventory Spec,1.3,11.6,False
+2,SKU_0150,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,1.3,12.54,False
+2,SKU_0155,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,1.4,11.09,False
+6,SKU_0158,Dairy & Eggs,AISLE_04,ASSOC_3,Floor Associate,1.2,10.89,False
+6,SKU_0159,Dairy & Eggs,AISLE_03,ASSOC_3,Floor Associate,1.2,12.94,False
+2,SKU_0160,Dairy & Eggs,AISLE_03,ASSOC_1,Senior Lead,1.8,14.56,False
+6,SKU_0161,Dairy & Eggs,AISLE_03,ASSOC_2,Inventory Spec,1.1,13.2,True
+1,SKU_0162,Dairy & Eggs,AISLE_03,ASSOC_3,Floor Associate,1.5,12.52,False
+1,SKU_0163,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,1.8,21.09,False
+4,SKU_0166,Dairy & Eggs,AISLE_04,ASSOC_2,Inventory Spec,1.8,10.44,False
+7,SKU_0168,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,1.5,12.24,False
+7,SKU_0169,Dairy & Eggs,AISLE_04,ASSOC_2,Inventory Spec,1.8,10.09,False
+2,SKU_0172,Dairy & Eggs,AISLE_03,ASSOC_1,Senior Lead,1.4,12.66,False
+4,SKU_0174,Dairy & Eggs,AISLE_04,ASSOC_2,Inventory Spec,1.5,10.0,False
+6,SKU_0178,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,1.7,18.26,False
+4,SKU_0181,Dairy & Eggs,AISLE_04,ASSOC_2,Inventory Spec,1.4,13.06,False
+2,SKU_0183,Dairy & Eggs,AISLE_03,ASSOC_1,Senior Lead,1.7,16.11,False
+7,SKU_0186,Dairy & Eggs,AISLE_04,ASSOC_2,Inventory Spec,1.5,10.41,False
+4,SKU_0192,Dairy & Eggs,AISLE_04,ASSOC_2,Inventory Spec,2.4,13.7,False
+7,SKU_0193,Dairy & Eggs,AISLE_04,ASSOC_2,Inventory Spec,1.5,9.31,False
+5,SKU_0195,Dairy & Eggs,AISLE_03,ASSOC_1,Senior Lead,1.3,6.84,False
+5,SKU_0197,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,2.0,12.66,False
+2,SKU_0198,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,1.8,9.12,False
+2,SKU_0202,Dairy & Eggs,AISLE_04,ASSOC_3,Floor Associate,2.4,26.26,True
+7,SKU_0206,Dairy & Eggs,AISLE_04,ASSOC_1,Senior Lead,2.1,10.12,False
+6,SKU_0207,Dairy & Eggs,AISLE_03,ASSOC_3,Floor Associate,1.2,10.44,False
+1,SKU_0211,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.9,10.42,False
+4,SKU_0214,Meat & Seafood,AISLE_05,ASSOC_2,Inventory Spec,2.7,18.7,False
+2,SKU_0216,Meat & Seafood,AISLE_06,ASSOC_3,Floor Associate,2.6,17.21,False
+2,SKU_0221,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,2.6,33.53,False
+1,SKU_0222,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.2,22.0,False
+2,SKU_0223,Meat & Seafood,AISLE_06,ASSOC_3,Floor Associate,2.7,0.35,True
+4,SKU_0224,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.5,36.28,False
+1,SKU_0225,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,3.5,6.79,False
+5,SKU_0227,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.6,15.34,False
+1,SKU_0235,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.5,12.66,False
+1,SKU_0236,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.5,3.57,False
+4,SKU_0237,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.7,18.54,False
+4,SKU_0238,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,3.3,17.66,False
+2,SKU_0239,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,2.5,13.04,False
+2,SKU_0240,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,3.1,17.6,False
+4,SKU_0241,Meat & Seafood,AISLE_05,ASSOC_2,Inventory Spec,2.3,12.16,False
+5,SKU_0242,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.6,9.99,False
+2,SKU_0243,Meat & Seafood,AISLE_06,ASSOC_3,Floor Associate,2.6,40.39,False
+7,SKU_0245,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,2.8,26.07,False
+6,SKU_0248,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.8,24.13,False
+1,SKU_0249,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.7,8.01,False
+4,SKU_0250,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.6,14.99,False
+5,SKU_0254,Meat & Seafood,AISLE_06,ASSOC_1,Senior Lead,2.6,14.42,False
+1,SKU_0255,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.4,17.15,False
+2,SKU_0264,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,2.4,29.09,False
+1,SKU_0266,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,3.2,10.68,False
+2,SKU_0267,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,3.0,28.17,False
+5,SKU_0268,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.4,21.83,False
+1,SKU_0269,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,3.5,41.79,False
+1,SKU_0271,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.6,16.5,False
+4,SKU_0275,Meat & Seafood,AISLE_06,ASSOC_1,Senior Lead,2.7,23.01,False
+7,SKU_0281,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,2.5,14.03,False
+6,SKU_0282,Meat & Seafood,AISLE_06,ASSOC_1,Senior Lead,2.8,11.23,False
+4,SKU_0285,Meat & Seafood,AISLE_06,ASSOC_1,Senior Lead,2.5,12.45,False
+6,SKU_0286,Meat & Seafood,AISLE_06,ASSOC_1,Senior Lead,2.7,11.31,False
+5,SKU_0293,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,3.0,1.37,False
+1,SKU_0294,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,2.8,23.07,False
+4,SKU_0300,Meat & Seafood,AISLE_05,ASSOC_2,Inventory Spec,2.8,4.59,True
+1,SKU_0301,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.5,27.4,False
+7,SKU_0302,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,3.2,19.31,False
+7,SKU_0308,Meat & Seafood,AISLE_05,ASSOC_3,Floor Associate,2.6,18.08,False
+2,SKU_0309,Meat & Seafood,AISLE_06,ASSOC_3,Floor Associate,3.0,18.36,False
+5,SKU_0310,Meat & Seafood,AISLE_06,ASSOC_1,Senior Lead,2.5,20.67,False
+4,SKU_0311,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.6,11.91,False
+5,SKU_0312,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,3.1,11.57,False
+1,SKU_0313,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.7,16.07,False
+4,SKU_0314,Meat & Seafood,AISLE_05,ASSOC_2,Inventory Spec,2.8,15.04,False
+1,SKU_0316,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.6,1.98,True
+1,SKU_0317,Meat & Seafood,AISLE_06,ASSOC_2,Inventory Spec,2.8,4.76,False
+5,SKU_0318,Meat & Seafood,AISLE_05,ASSOC_1,Senior Lead,2.4,12.63,False
+4,SKU_0321,Bakery,AISLE_07,ASSOC_2,Inventory Spec,2.2,10.44,False
+7,SKU_0325,Bakery,AISLE_07,ASSOC_2,Inventory Spec,2.3,28.3,False
+2,SKU_0326,Bakery,AISLE_07,ASSOC_1,Senior Lead,2.8,13.15,False
+1,SKU_0328,Bakery,AISLE_08,ASSOC_2,Inventory Spec,2.8,5.52,False
+1,SKU_0329,Bakery,AISLE_08,ASSOC_2,Inventory Spec,2.3,14.75,False
+7,SKU_0330,Bakery,AISLE_07,ASSOC_2,Inventory Spec,1.8,8.24,False
+6,SKU_0332,Bakery,AISLE_08,ASSOC_2,Inventory Spec,2.1,16.03,False
+7,SKU_0334,Bakery,AISLE_08,ASSOC_2,Inventory Spec,1.6,10.27,False
+5,SKU_0336,Bakery,AISLE_07,ASSOC_1,Senior Lead,1.4,15.82,True
+1,SKU_0339,Bakery,AISLE_07,ASSOC_1,Senior Lead,2.2,6.41,True
+4,SKU_0342,Bakery,AISLE_08,ASSOC_2,Inventory Spec,1.7,29.6,False
+4,SKU_0346,Bakery,AISLE_07,ASSOC_2,Inventory Spec,2.4,9.39,False
+4,SKU_0347,Bakery,AISLE_08,ASSOC_2,Inventory Spec,2.1,22.2,True
+1,SKU_0348,Bakery,AISLE_08,ASSOC_2,Inventory Spec,2.3,12.14,False
+5,SKU_0349,Bakery,AISLE_07,ASSOC_1,Senior Lead,1.6,19.9,False
+7,SKU_0350,Bakery,AISLE_08,ASSOC_1,Senior Lead,2.6,8.48,False
+4,SKU_0355,Bakery,AISLE_07,ASSOC_2,Inventory Spec,2.8,18.83,True
+7,SKU_0358,Bakery,AISLE_07,ASSOC_2,Inventory Spec,1.6,15.72,False
+7,SKU_0362,Bakery,AISLE_08,ASSOC_2,Inventory Spec,1.6,13.43,False
+1,SKU_0365,Bakery,AISLE_08,ASSOC_2,Inventory Spec,1.8,8.56,True
+3,SKU_0369,Bakery,AISLE_07,ASSOC_1,Senior Lead,1.7,19.71,False
+6,SKU_0370,Bakery,AISLE_08,ASSOC_2,Inventory Spec,2.8,21.83,False
+5,SKU_0372,Bakery,AISLE_08,ASSOC_1,Senior Lead,2.1,25.53,False
+5,SKU_0376,Bakery,AISLE_07,ASSOC_1,Senior Lead,2.0,11.84,False
+5,SKU_0377,Bakery,AISLE_07,ASSOC_1,Senior Lead,2.6,18.55,False
+7,SKU_0381,Bakery,AISLE_07,ASSOC_2,Inventory Spec,2.1,12.99,False
+7,SKU_0382,Bakery,AISLE_07,ASSOC_2,Inventory Spec,1.6,16.93,False
+5,SKU_0383,Bakery,AISLE_08,ASSOC_1,Senior Lead,1.3,10.61,False
+6,SKU_0385,Bakery,AISLE_07,ASSOC_1,Senior Lead,2.1,16.84,False
+6,SKU_0386,Bakery,AISLE_08,ASSOC_2,Inventory Spec,2.0,20.27,False
+1,SKU_0389,Bakery,AISLE_08,ASSOC_2,Inventory Spec,2.2,14.75,False
+5,SKU_0398,Frozen,AISLE_10,ASSOC_3,Floor Associate,2.6,8.5,False
+7,SKU_0399,Frozen,AISLE_09,ASSOC_2,Inventory Spec,2.0,21.86,False
+6,SKU_0410,Frozen,AISLE_09,ASSOC_3,Floor Associate,1.7,16.69,True
+6,SKU_0418,Frozen,AISLE_09,ASSOC_3,Floor Associate,2.4,16.13,False
+2,SKU_0419,Frozen,AISLE_10,ASSOC_2,Inventory Spec,2.9,12.22,True
+1,SKU_0420,Frozen,AISLE_09,ASSOC_2,Inventory Spec,2.5,1.49,True
+4,SKU_0431,Frozen,AISLE_10,ASSOC_3,Floor Associate,2.2,12.39,False
+4,SKU_0434,Frozen,AISLE_09,ASSOC_3,Floor Associate,2.2,9.16,False
+4,SKU_0441,Frozen,AISLE_10,ASSOC_2,Inventory Spec,2.5,8.6,False
+2,SKU_0450,Frozen,AISLE_10,ASSOC_2,Inventory Spec,3.4,4.04,True
+7,SKU_0454,Frozen,AISLE_09,ASSOC_2,Inventory Spec,1.8,11.41,False
+1,SKU_0466,Frozen,AISLE_10,ASSOC_1,Senior Lead,1.9,10.82,False
+2,SKU_0467,Frozen,AISLE_10,ASSOC_2,Inventory Spec,1.8,9.53,False
+6,SKU_0479,Frozen,AISLE_10,ASSOC_3,Floor Associate,2.6,10.3,False
+6,SKU_0482,Frozen,AISLE_09,ASSOC_1,Senior Lead,2.4,8.9,False
+4,SKU_0487,Frozen,AISLE_09,ASSOC_2,Inventory Spec,1.8,18.74,False
+1,SKU_0492,Frozen,AISLE_10,ASSOC_3,Floor Associate,2.7,3.22,True
+1,SKU_0495,Frozen,AISLE_10,ASSOC_1,Senior Lead,1.9,13.86,False
+2,SKU_0497,Frozen,AISLE_10,ASSOC_2,Inventory Spec,2.4,9.29,False
+1,SKU_0499,Frozen,AISLE_09,ASSOC_2,Inventory Spec,2.0,14.93,False
+3,SKU_0504,Frozen,AISLE_09,ASSOC_1,Senior Lead,2.2,11.96,False
+4,SKU_0517,Frozen,AISLE_10,ASSOC_3,Floor Associate,2.7,11.92,False
+2,SKU_0522,Frozen,AISLE_10,ASSOC_2,Inventory Spec,2.4,9.77,False
+1,SKU_0527,Frozen,AISLE_09,ASSOC_2,Inventory Spec,2.0,10.27,False
+2,SKU_0531,Frozen,AISLE_09,ASSOC_3,Floor Associate,2.8,9.21,False
+2,SKU_0554,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.2,10.2,False
+7,SKU_0555,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,2.1,25.2,False
+3,SKU_0580,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.9,9.21,False
+3,SKU_0594,Packaged Grocery,AISLE_11,ASSOC_1,Senior Lead,1.0,28.43,False
+2,SKU_0597,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.7,18.2,True
+5,SKU_0599,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,2.2,-0.22,True
+6,SKU_0600,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,2.1,13.74,False
+4,SKU_0604,Packaged Grocery,AISLE_11,ASSOC_1,Senior Lead,1.0,9.35,False
+1,SKU_0611,Packaged Grocery,AISLE_11,ASSOC_3,Floor Associate,1.8,4.71,True
+1,SKU_0613,Packaged Grocery,AISLE_12,ASSOC_1,Senior Lead,1.3,0.63,True
+6,SKU_0625,Packaged Grocery,AISLE_12,ASSOC_1,Senior Lead,1.6,15.26,False
+3,SKU_0626,Packaged Grocery,AISLE_11,ASSOC_1,Senior Lead,2.0,10.04,False
+6,SKU_0627,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.9,9.09,False
+1,SKU_0632,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.0,1.37,True
+6,SKU_0634,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.2,2.06,True
+4,SKU_0637,Packaged Grocery,AISLE_12,ASSOC_1,Senior Lead,1.8,9.54,False
+3,SKU_0646,Packaged Grocery,AISLE_11,ASSOC_1,Senior Lead,0.8,5.13,True
+1,SKU_0648,Packaged Grocery,AISLE_11,ASSOC_3,Floor Associate,1.9,3.13,True
+6,SKU_0652,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,2.3,17.29,False
+4,SKU_0661,Packaged Grocery,AISLE_11,ASSOC_3,Floor Associate,1.6,12.37,False
+4,SKU_0667,Packaged Grocery,AISLE_11,ASSOC_3,Floor Associate,1.9,21.12,False
+7,SKU_0684,Packaged Grocery,AISLE_11,ASSOC_1,Senior Lead,2.0,0.53,True
+1,SKU_0687,Packaged Grocery,AISLE_11,ASSOC_3,Floor Associate,1.6,0.29,True
+6,SKU_0691,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.8,8.35,False
+1,SKU_0692,Packaged Grocery,AISLE_12,ASSOC_1,Senior Lead,1.0,1.83,True
+1,SKU_0696,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.9,1.01,True
+2,SKU_0702,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,1.7,3.17,True
+7,SKU_0707,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.2,8.99,False
+3,SKU_0717,Packaged Grocery,AISLE_11,ASSOC_3,Floor Associate,1.6,1.23,True
+5,SKU_0718,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.2,9.96,False
+5,SKU_0724,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.8,8.57,False
+1,SKU_0727,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.7,20.56,False
+5,SKU_0729,Packaged Grocery,AISLE_11,ASSOC_3,Floor Associate,1.1,3.96,True
+2,SKU_0741,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.6,8.93,False
+2,SKU_0752,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.6,2.6,True
+4,SKU_0755,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,2.1,15.87,False
+2,SKU_0762,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.1,9.24,False
+3,SKU_0769,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.4,0.76,True
+7,SKU_0780,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,2.0,9.61,False
+1,SKU_0787,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.1,5.53,True
+1,SKU_0793,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.5,2.34,True
+6,SKU_0799,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.8,11.47,False
+5,SKU_0812,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,1.9,1.86,True
+1,SKU_0822,Packaged Grocery,AISLE_11,ASSOC_1,Senior Lead,1.8,0.75,True
+5,SKU_0829,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,2.2,9.05,False
+5,SKU_0840,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.6,11.79,True
+7,SKU_0861,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.7,10.47,False
+2,SKU_0863,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,1.2,11.23,False
+6,SKU_0865,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,1.6,13.84,False
+2,SKU_0867,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,1.6,1.42,True
+1,SKU_0868,Packaged Grocery,AISLE_12,ASSOC_1,Senior Lead,1.0,0.19,True
+5,SKU_0890,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,1.1,0.59,True
+2,SKU_0892,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,1.2,12.5,False
+7,SKU_0900,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.6,6.3,True
+2,SKU_0901,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,2.2,2.29,True
+6,SKU_0906,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.2,27.45,False
+6,SKU_0908,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,1.8,10.51,False
+5,SKU_0909,Packaged Grocery,AISLE_11,ASSOC_3,Floor Associate,1.3,5.97,True
+2,SKU_0920,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.9,8.84,False
+5,SKU_0924,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.9,16.39,False
+1,SKU_0927,Packaged Grocery,AISLE_12,ASSOC_3,Floor Associate,1.7,4.54,True
+1,SKU_0933,Packaged Grocery,AISLE_11,ASSOC_3,Floor Associate,2.0,15.13,False
+6,SKU_0935,Packaged Grocery,AISLE_11,ASSOC_2,Inventory Spec,1.9,13.34,False
+2,SKU_0938,Packaged Grocery,AISLE_12,ASSOC_2,Inventory Spec,1.3,13.04,False
+6,SKU_0946,Beverages,AISLE_14,ASSOC_3,Floor Associate,1.4,9.8,False
+2,SKU_0949,Beverages,AISLE_13,ASSOC_1,Senior Lead,1.5,9.74,False
+1,SKU_0972,Beverages,AISLE_13,ASSOC_2,Inventory Spec,1.4,15.06,False
+7,SKU_0981,Beverages,AISLE_14,ASSOC_3,Floor Associate,1.7,10.75,True
+6,SKU_0983,Beverages,AISLE_13,ASSOC_2,Inventory Spec,2.1,11.02,False
+4,SKU_0989,Beverages,AISLE_14,ASSOC_1,Senior Lead,1.6,12.08,False
+1,SKU_0995,Beverages,AISLE_13,ASSOC_2,Inventory Spec,2.3,1.51,True
+3,SKU_1003,Beverages,AISLE_13,ASSOC_1,Senior Lead,1.4,16.71,False
+2,SKU_1009,Beverages,AISLE_14,ASSOC_3,Floor Associate,1.6,9.4,False
+2,SKU_1023,Beverages,AISLE_13,ASSOC_1,Senior Lead,1.6,1.98,True
+5,SKU_1026,Beverages,AISLE_13,ASSOC_3,Floor Associate,1.8,23.08,False
+1,SKU_1033,Beverages,AISLE_14,ASSOC_1,Senior Lead,1.8,3.19,True
+2,SKU_1034,Beverages,AISLE_14,ASSOC_3,Floor Associate,2.0,24.41,False
+2,SKU_1048,Beverages,AISLE_13,ASSOC_3,Floor Associate,1.5,11.07,False
+1,SKU_1052,Beverages,AISLE_13,ASSOC_2,Inventory Spec,2.4,11.32,False
+2,SKU_1053,Beverages,AISLE_13,ASSOC_1,Senior Lead,1.8,14.29,False
+7,SKU_1062,Beverages,AISLE_14,ASSOC_3,Floor Associate,1.3,22.76,False
+4,SKU_1063,Beverages,AISLE_14,ASSOC_3,Floor Associate,2.0,15.02,True
+2,SKU_1080,Beverages,AISLE_13,ASSOC_1,Senior Lead,2.0,9.36,False
+7,SKU_1082,Beverages,AISLE_13,ASSOC_3,Floor Associate,2.0,11.83,False
+1,SKU_1084,Beverages,AISLE_14,ASSOC_1,Senior Lead,1.1,8.71,False
+3,SKU_1089,Beverages,AISLE_13,ASSOC_3,Floor Associate,2.1,9.77,False
+3,SKU_1093,Beverages,AISLE_13,ASSOC_3,Floor Associate,1.7,13.83,False
+7,SKU_1101,Beverages,AISLE_13,ASSOC_3,Floor Associate,1.2,9.11,False
+5,SKU_1102,Beverages,AISLE_14,ASSOC_3,Floor Associate,1.4,4.13,True
+3,SKU_1116,Beverages,AISLE_14,ASSOC_1,Senior Lead,2.1,1.69,True
+3,SKU_1123,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,0.9,20.3,False
+3,SKU_1124,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,1.9,36.85,False
+2,SKU_1125,Snacks & Confectionery,AISLE_16,ASSOC_1,Senior Lead,1.1,10.52,False
+3,SKU_1131,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,1.2,14.69,False
+5,SKU_1139,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.6,12.01,False
+2,SKU_1140,Snacks & Confectionery,AISLE_16,ASSOC_1,Senior Lead,1.2,8.63,False
+7,SKU_1141,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.5,9.69,False
+6,SKU_1143,Snacks & Confectionery,AISLE_15,ASSOC_1,Senior Lead,1.1,27.42,False
+6,SKU_1144,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.2,15.89,False
+3,SKU_1150,Snacks & Confectionery,AISLE_15,ASSOC_1,Senior Lead,1.8,11.98,False
+5,SKU_1152,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.0,8.54,False
+4,SKU_1157,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.4,27.19,False
+2,SKU_1158,Snacks & Confectionery,AISLE_16,ASSOC_2,Inventory Spec,1.4,13.15,False
+1,SKU_1171,Snacks & Confectionery,AISLE_15,ASSOC_2,Inventory Spec,1.2,9.49,False
+6,SKU_1172,Snacks & Confectionery,AISLE_16,ASSOC_1,Senior Lead,1.7,11.25,False
+3,SKU_1174,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.3,15.69,True
+3,SKU_1180,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.1,3.89,True
+2,SKU_1183,Snacks & Confectionery,AISLE_15,ASSOC_2,Inventory Spec,1.4,9.62,False
+5,SKU_1184,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,1.7,13.93,False
+1,SKU_1185,Snacks & Confectionery,AISLE_15,ASSOC_1,Senior Lead,0.9,10.05,True
+6,SKU_1190,Snacks & Confectionery,AISLE_15,ASSOC_1,Senior Lead,1.6,16.33,False
+6,SKU_1195,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,1.0,10.46,False
+2,SKU_1197,Snacks & Confectionery,AISLE_15,ASSOC_2,Inventory Spec,1.4,23.02,False
+6,SKU_1198,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,1.4,9.24,False
+3,SKU_1206,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,1.0,13.82,False
+3,SKU_1217,Snacks & Confectionery,AISLE_15,ASSOC_1,Senior Lead,1.4,11.52,False
+7,SKU_1218,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.8,18.11,False
+2,SKU_1221,Snacks & Confectionery,AISLE_15,ASSOC_2,Inventory Spec,1.1,18.96,False
+1,SKU_1224,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,1.7,18.05,False
+6,SKU_1225,Snacks & Confectionery,AISLE_16,ASSOC_1,Senior Lead,1.1,12.02,False
+6,SKU_1226,Snacks & Confectionery,AISLE_15,ASSOC_1,Senior Lead,1.6,11.98,False
+3,SKU_1234,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,1.0,14.35,False
+4,SKU_1236,Snacks & Confectionery,AISLE_15,ASSOC_1,Senior Lead,1.1,9.29,False
+4,SKU_1237,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.2,18.75,False
+2,SKU_1243,Snacks & Confectionery,AISLE_16,ASSOC_1,Senior Lead,1.9,9.08,False
+6,SKU_1252,Snacks & Confectionery,AISLE_15,ASSOC_1,Senior Lead,1.3,11.41,False
+2,SKU_1254,Snacks & Confectionery,AISLE_15,ASSOC_2,Inventory Spec,1.0,18.87,False
+6,SKU_1257,Snacks & Confectionery,AISLE_16,ASSOC_3,Floor Associate,1.2,14.91,False
+7,SKU_1261,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.4,8.44,False
+1,SKU_1270,Snacks & Confectionery,AISLE_15,ASSOC_3,Floor Associate,1.7,5.47,True
+2,SKU_1283,Household & Cleaning,AISLE_01,ASSOC_3,Floor Associate,2.1,8.66,False
+6,SKU_1292,Household & Cleaning,AISLE_01,ASSOC_1,Senior Lead,3.0,9.23,False
+4,SKU_1293,Household & Cleaning,AISLE_02,ASSOC_3,Floor Associate,2.2,9.54,False
+6,SKU_1304,Household & Cleaning,AISLE_02,ASSOC_2,Inventory Spec,3.0,12.29,False
+7,SKU_1308,Household & Cleaning,AISLE_02,ASSOC_3,Floor Associate,2.3,17.43,False
+7,SKU_1316,Household & Cleaning,AISLE_02,ASSOC_2,Inventory Spec,2.5,8.55,False
+7,SKU_1321,Household & Cleaning,AISLE_02,ASSOC_1,Senior Lead,2.7,12.0,False
+3,SKU_1322,Household & Cleaning,AISLE_01,ASSOC_3,Floor Associate,2.2,25.67,False
+3,SKU_1331,Household & Cleaning,AISLE_01,ASSOC_3,Floor Associate,2.6,10.55,True
+6,SKU_1337,Household & Cleaning,AISLE_01,ASSOC_1,Senior Lead,2.6,16.67,False
+4,SKU_1355,Household & Cleaning,AISLE_02,ASSOC_3,Floor Associate,2.6,14.98,False
+3,SKU_1356,Household & Cleaning,AISLE_01,ASSOC_1,Senior Lead,3.0,9.77,False
+7,SKU_1364,Household & Cleaning,AISLE_02,ASSOC_2,Inventory Spec,2.1,0.87,False
+3,SKU_1386,Household & Cleaning,AISLE_02,ASSOC_2,Inventory Spec,2.7,2.77,True
+3,SKU_1390,Household & Cleaning,AISLE_02,ASSOC_1,Senior Lead,3.1,10.67,False
+7,SKU_1402,Household & Cleaning,AISLE_01,ASSOC_1,Senior Lead,3.2,3.03,True
+7,SKU_1403,Household & Cleaning,AISLE_02,ASSOC_3,Floor Associate,2.8,18.55,False
+5,SKU_1411,Household & Cleaning,AISLE_02,ASSOC_3,Floor Associate,2.4,8.55,False
+1,SKU_1421,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.5,21.37,True
+1,SKU_1424,Health & Beauty,AISLE_04,ASSOC_3,Floor Associate,2.9,12.53,False
+5,SKU_1426,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.4,12.47,False
+3,SKU_1428,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.1,25.75,False
+7,SKU_1429,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.5,32.43,False
+6,SKU_1430,Health & Beauty,AISLE_04,ASSOC_3,Floor Associate,3.0,11.04,False
+4,SKU_1431,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.9,15.12,False
+2,SKU_1432,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.1,16.18,False
+7,SKU_1437,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.9,15.97,False
+2,SKU_1438,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.8,29.84,False
+4,SKU_1439,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.9,75.25,False
+7,SKU_1441,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.2,23.71,False
+2,SKU_1442,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.9,15.35,False
+4,SKU_1443,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.4,32.92,False
+1,SKU_1445,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.4,12.44,False
+2,SKU_1446,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.0,5.93,True
+5,SKU_1449,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.8,32.87,False
+5,SKU_1452,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.4,51.55,False
+3,SKU_1454,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.8,48.97,False
+3,SKU_1455,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.9,32.99,False
+4,SKU_1457,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.5,8.3,False
+2,SKU_1458,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.5,31.74,False
+7,SKU_1459,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,2.8,10.65,False
+3,SKU_1460,Health & Beauty,AISLE_04,ASSOC_3,Floor Associate,2.6,42.9,False
+1,SKU_1461,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.1,27.59,False
+1,SKU_1462,Health & Beauty,AISLE_04,ASSOC_3,Floor Associate,3.3,21.15,False
+4,SKU_1464,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.8,58.31,False
+6,SKU_1465,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,3.0,31.92,False
+5,SKU_1467,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.7,14.39,False
+2,SKU_1468,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.8,11.72,False
+2,SKU_1470,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.4,11.84,False
+7,SKU_1471,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.9,60.14,False
+5,SKU_1472,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.0,32.3,False
+4,SKU_1473,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.1,67.99,False
+7,SKU_1474,Health & Beauty,AISLE_04,ASSOC_2,Inventory Spec,2.9,14.26,False
+4,SKU_1475,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.3,10.34,False
+4,SKU_1476,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.6,14.65,False
+4,SKU_1477,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.8,25.44,False
+3,SKU_1478,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.4,11.75,False
+4,SKU_1479,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.8,19.7,False
+4,SKU_1481,Health & Beauty,AISLE_04,ASSOC_2,Inventory Spec,3.2,51.36,False
+4,SKU_1482,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.8,10.27,False
+7,SKU_1485,Health & Beauty,AISLE_04,ASSOC_2,Inventory Spec,3.2,22.05,False
+3,SKU_1486,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.5,25.43,False
+5,SKU_1488,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.5,25.26,False
+1,SKU_1489,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.5,12.26,False
+6,SKU_1490,Health & Beauty,AISLE_04,ASSOC_3,Floor Associate,3.0,40.68,False
+1,SKU_1491,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.4,9.83,False
+5,SKU_1492,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.7,12.94,False
+3,SKU_1494,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,3.0,13.67,False
+7,SKU_1496,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.5,13.1,False
+1,SKU_1497,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.7,23.35,False
+7,SKU_1499,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.5,34.54,False
+6,SKU_1500,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.6,13.36,False
+5,SKU_1502,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.2,39.93,False
+4,SKU_1503,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.2,44.5,False
+2,SKU_1504,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.8,11.84,False
+4,SKU_1507,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,3.2,36.23,False
+7,SKU_1510,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,3.1,12.07,False
+6,SKU_1512,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.1,8.61,False
+4,SKU_1515,Health & Beauty,AISLE_04,ASSOC_2,Inventory Spec,3.3,13.96,False
+2,SKU_1516,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.2,44.01,False
+1,SKU_1517,Health & Beauty,AISLE_04,ASSOC_3,Floor Associate,2.7,3.47,True
+2,SKU_1519,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.8,34.2,False
+7,SKU_1521,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.3,15.75,False
+3,SKU_1524,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.4,14.6,False
+6,SKU_1525,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,2.8,24.31,False
+2,SKU_1528,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.8,19.66,True
+1,SKU_1532,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.8,46.55,False
+3,SKU_1533,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.9,11.89,False
+4,SKU_1534,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.6,8.93,False
+2,SKU_1536,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.2,35.35,False
+2,SKU_1537,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.5,26.19,False
+6,SKU_1538,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.9,17.42,False
+6,SKU_1539,Health & Beauty,AISLE_04,ASSOC_3,Floor Associate,3.0,11.98,False
+3,SKU_1540,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.8,40.54,False
+2,SKU_1541,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.1,4.2,True
+4,SKU_1542,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,3.1,28.47,False
+1,SKU_1543,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.3,13.12,False
+7,SKU_1545,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.0,86.08,False
+4,SKU_1546,Health & Beauty,AISLE_04,ASSOC_2,Inventory Spec,3.4,25.38,False
+5,SKU_1547,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.1,10.77,False
+6,SKU_1549,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.7,12.84,False
+1,SKU_1550,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.3,22.81,False
+3,SKU_1552,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.8,13.17,False
+6,SKU_1553,Health & Beauty,AISLE_04,ASSOC_2,Inventory Spec,3.5,11.87,False
+2,SKU_1555,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.5,66.52,False
+7,SKU_1556,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.5,9.16,False
+5,SKU_1557,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,2.8,13.82,False
+1,SKU_1558,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.4,23.63,False
+1,SKU_1559,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.3,11.06,False
+2,SKU_1560,Health & Beauty,AISLE_04,ASSOC_3,Floor Associate,2.8,16.2,False
+7,SKU_1561,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.8,39.03,False
+6,SKU_1562,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.5,8.58,False
+3,SKU_1563,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.1,55.41,False
+7,SKU_1571,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.5,14.14,False
+6,SKU_1572,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.5,18.68,False
+2,SKU_1574,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.8,42.82,False
+5,SKU_1575,Health & Beauty,AISLE_03,ASSOC_3,Floor Associate,3.1,17.22,False
+4,SKU_1578,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.2,20.66,False
+7,SKU_1579,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.2,23.13,False
+6,SKU_1580,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.2,40.49,False
+3,SKU_1581,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.5,17.58,False
+5,SKU_1583,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.5,35.62,False
+7,SKU_1584,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,3.1,10.44,False
+2,SKU_1585,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.5,9.4,False
+4,SKU_1586,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,3.2,7.35,True
+5,SKU_1588,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.2,26.48,False
+4,SKU_1590,Health & Beauty,AISLE_04,ASSOC_2,Inventory Spec,2.7,9.15,False
+3,SKU_1591,Health & Beauty,AISLE_04,ASSOC_3,Floor Associate,3.3,19.76,False
+7,SKU_1593,Health & Beauty,AISLE_03,ASSOC_1,Senior Lead,2.6,18.1,False
+4,SKU_1595,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,2.7,18.28,False
+7,SKU_1596,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.8,29.45,False
+5,SKU_1597,Health & Beauty,AISLE_04,ASSOC_1,Senior Lead,2.6,25.71,False
+7,SKU_1600,Health & Beauty,AISLE_03,ASSOC_2,Inventory Spec,3.0,1.63,False
