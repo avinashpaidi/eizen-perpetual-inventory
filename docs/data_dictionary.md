@@ -1,4 +1,4 @@
-# Data Dictionary — `STORE_0001` Simulation Artifacts
+# Data Dictionary - `STORE_0001` Simulation Artifacts
 
 All files are generated deterministically by `python -m src.sim.simulator --config config/sim_config.yaml` and stored in `artifacts/data/`.
 
@@ -13,9 +13,9 @@ Static product catalog and operational attributes per SKU.
 | `price` | float | Retail unit selling price ($). |
 | `unit_margin` | float | Gross margin fraction `(price - unit_cost) / price`. |
 | `unit_cost` | float | Wholesale acquisition cost per unit ($). |
-| `facings` | int | Number of shelf facings allocated to the SKU (1–4). |
+| `facings` | int | Number of shelf facings allocated to the SKU (1-4). |
 | `has_backroom` | bool | Whether overflow stock is stored in the backroom. |
-| `count_time_mins` | float | Standard associate count duration in minutes (0.8–3.5). |
+| `count_time_mins` | float | Standard associate count duration in minutes (0.8-3.5). |
 | `locked_case` | bool | True if the SKU is behind a locked cabinet (requires key-certified associate). |
 | `weight_based` | bool | True for variable-weight items (Produce, Meat & Seafood). |
 | `dsd_flag` | bool | True if delivered via Direct-Store-Delivery vendor rather than central DC. |
@@ -37,19 +37,19 @@ Store-level daily calendar and environmental context (`2024-01-01` to `2025-12-3
 | `heat_index` | float | Normalized heat stress factor above 75°F. |
 | `store_traffic_idx` | float | Relative daily customer footfall index. |
 
-## 3. `store_panel.parquet` (1,168,000 rows: 1,600 SKUs × 730 days)
+## 3. `store_panel.parquet` (1,168,000 rows: 1,600 SKUs x 730 days)
 Daily transaction, inventory state, and cycle-count audit panel.
 
 | Column | Type | Visibility | Description |
 | :--- | :--- | :--- | :--- |
 | `sku_id` | string | Observed | Foreign key to `sku_master`. |
 | `day_idx` | int | Observed | Foreign key to `store_calendar`. |
-| `demand_true` | int | **Latent** | True customer unit demand before stockout censoring. |
+| `demand_true` | int | Latent | True customer unit demand before stockout censoring. |
 | `sales_obs` | int | Observed | POS units sold, equal to `min(demand_true, available_shelf_stock)`. |
 | `book_soh` | int | Observed | End-of-day System On-Hand (`SOH`) recorded in the ERP ledger. |
-| `true_shelf_on_hand` | int | **Latent** | Actual physical units sitting on the retail shelf at end of day. |
-| `misplaced_units` | int | **Latent** | Units physically inside the store (wrong bay/backroom) but missing from the shelf. |
-| `gap_true_pre_count` | int | **Latent** | True shelf discrepancy (`book_soh - true_shelf_on_hand`) prior to any count on day `t`. |
+| `true_shelf_on_hand` | int | Latent | Actual physical units sitting on the retail shelf at end of day. |
+| `misplaced_units` | int | Latent | Units physically inside the store (wrong bay/backroom) but missing from the shelf. |
+| `gap_true_pre_count` | int | Latent | True shelf discrepancy (`book_soh - true_shelf_on_hand`) prior to any count on day `t`. |
 | `receipts_book` | int | Observed | Replenishment units posted to the ledger on day `t`. |
 | `promo_flag` | int | Observed | `1` if SKU is on price promotion (known future covariate). |
 | `display_flag` | int | Observed | `1` if SKU is placed on an off-planogram promotional endcap/display. |

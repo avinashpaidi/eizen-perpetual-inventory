@@ -1,21 +1,23 @@
 # Solution Limitations and Known Weaknesses (`LIMITATIONS.md`)
 
-## 1. Data Generation and Simulator Assumptions
-* **Synthetic Error Layer vs. Real Audit Logs:** Because public retail datasets (such as M5 or Favorita) do not contain ground-truth physical shelf counts, the 8 discrepancy mechanisms (bursty theft, cashier mis-scans, receiving errors, spoilage, and misplaced stock) are generated from parametric rules. Real stores exhibit stronger cross-SKU correlations—for example, a single careless receiving clerk or a broken freezer affecting an entire bay simultaneously.
-* **Simplified Replenishment Logic:** The simulator triggers reorders strictly when book stock (`SOH`) falls below a static reorder point on even-numbered days. Real enterprise ERP systems use dynamic safety stocks, vendor minimum order quantities, and lead-time variability that interact with phantom inventory in more complex ways.
-* **Partial Backroom Recovery Model:** When a cycle count occurs, our simulator assumes associates recover a fixed 75% of misplaced backroom items. In real stores, recovery depends heavily on backroom organization, associate experience, and whether the item was misplaced in another customer aisle rather than the backroom.
+# 1. Simulator & Data Limitations (`src/sim/simulator.py`)
+* Synthetic Error Rates: Because public retail datasets do not include ground-truth physical shelf counts, the 8 discrepancy rates (theft, mis-scans, receiving errors, spoilage, etc.) are hardcoded per category rather than learned from real store audit logs.
+* Simple Reordering Rule: The simulator places replenishment orders every two days using a fixed reorder point (`ceil(base_daily_demand * 3.5)`). Real store systems use dynamic safety stocks, vendor minimum order rules, and variable delivery lead times.
+* Fixed 75% Backroom Recovery: Whenever an item is counted, the code assumes associates always find and bring back 75% of misplaced stock. In reality, recovery varies widely depending on how messy the backroom is and who is working that shift.
 
-## 2. Statistical and Machine Learning Limitations
-* **Offline Debiasing Relies on Overlap:** Our Inverse Propensity Weighting (IPW) and compliance-count corrections assume the legacy ABC policy and 90-day compliance timer provide sufficient coverage across all SKU types. If a real retailer systematically exempted certain locked or bulky SKUs from historical counts, offline models would still suffer from zero-overlap extrapolation bias.
-* **No Computer Vision or Sensor Signals:** The prediction models rely solely on tabular POS, receipt, and audit logs. As shown in our Module 02 identification analysis, three consecutive zero-sale days on a slow-moving item cannot be separated cleanly from true zero demand without physical shelf signals (such as shelf cameras, weight mats, or e-commerce pick-failure logs).
-* **Post-Hoc Calibration Drift:** Isotonic regression improves probability calibration on stationary validation splits, but sudden regime shifts (such as the Day 400 Health & Beauty theft wave) cause temporary under-prediction until enough new cycle-count labels arrive.
+-------
 
-## 3. Valuation and Optimisation Simplifications
-* **Myopic 7-Day Expected Value (No Explore/Exploit Term):** Our objective function $v_{i,d}$ values each count purely by expected immediate dollar recovery. It does not explicitly include an information-gain term (such as a Whittle index in a restless multi-armed bandit) to reward counting high-uncertainty SKUs that would improve future model accuracy.
-* **Static Persistence Window Approximation:** Expected days until self-correction ($\Delta T^{\text{persist}}_i$) is approximated using book stock divided by average daily demand, capped at 45 days. A tighter formulation would couple count timing directly to the exact arrival date of the next scheduled warehouse truck.
-* **Flat Intra-Aisle Travel Time:** Walking between SKUs inside the same aisle is absorbed into the per-SKU count duration ($\tau_i$), while entering an aisle incurs a flat 4-minute setup penalty ($\sigma_a$). In large-format stores with 60-foot aisles, walking from one end of an aisle to the other adds non-trivial travel variance.
-* **Fixed Consumer Stockout Parameters:** Substitution (45%) and basket abandonment (9%) rates are held constant across categories and times of day rather than learned from household-level basket data.
+# 2. Forecasting & Gap Model Limitations (`src/forecast/demand_model.py` & `src/gap_models/gap_predictor.py`)
+* Simple Heuristic for Stockout Censoring: To flag days where sales were cut short by an empty shelf (`likely_censored_today`), we check if `book_soh == 0` or if sales were zero for 2+ days on a fast-moving item. On medium-velocity items, this rule can still miss short stockouts or mislabel a slow sales streak.
+* No Physical Shelf Sensors: The models only see POS sales, receipts, and past counts. If a slow-selling item has zero sales for 3 days while `book_soh = 8`, the model cannot tell whether demand was truly zero or the shelf was empty without camera or weight-sensor data.
+* Training Window Cap on Neural Models: To keep CPU runtime fast on a single laptop, the PyTorch sequence models (GRU, TFT, DLinear) are trained on a 45,000-sample subset of 14-day windows rather than the full 1.16 million rows, whereas LightGBM trains on all available counted rows.
+* Lag After Sudden Theft Spikes: When theft jumps suddenly (like the Day 400 Health & Beauty surge), probability calibration takes several days of new cycle counts to catch up, temporarily under-predicting risk right after the spike begins.
 
-## 4. Production and Scale Trade-Offs
-* **Distillation Accuracy Loss at 2,000 Stores:** Running full Temporal Fusion Transformer inference across 1.12 billion store-SKU-horizon rows daily is cost-prohibitive compared to distilling into LightGBM. Distillation recovers most of the lift at a fraction of the compute cost, but loses per-SKU temporal attention weights used for store-manager explainability.
-* **Human Compliance Risk:** The scheduler assumes associates physically verify shelf stock whenever assigned. In practice, time-pressured workers may "pencil-whip" (mark counts complete without counting), requiring anomaly monitoring on zero-variance count streaks.
+-----------------------
+
+# 3. Economic & Optimisation Limitations (`src/opt/workforce_scheduler.py`)
+* Candidate Pruning Before Solving: To keep the 7-day CP-SAT solve under 12 seconds, the solver filters candidates down to all 90-day compliance items plus the top 420 SKUs ranked by standalone expected value. A low-ranked SKU sitting in an already-open aisle could occasionally be missed if it falls outside that top-420 cutoff.
+* Static Persistence Cap (`45` Days): When estimating how many days a phantom gap will keep losing sales before the system self-corrects, we divide `book_soh` by estimated daily demand and cap it at 45 days (`min(45, book_soh / d_hat)`), rather than checking the exact date of the next scheduled delivery or 90-day compliance audit.
+* No Exploration Bonus in the Objective: The scheduler picks SKUs strictly to maximize immediate 7-day dollar recovery. It does not reserve any capacity to count uncertain items purely to gather fresh training labels for future model updates.
+* Flat 4-Minute Aisle Setup Penalty: Entering any aisle costs a flat 4.0 minutes (`SETUP_MINS_PER_AISLE = 4.0`), and walking between items inside that aisle is assumed to be part of each item's count time. In practice, walking from one end of a long aisle to the other takes extra time.
+* Assumes Associates Always Count Honestly: The model assumes every scheduled count is performed accurately. In real stores, rushed staff sometimes enter the computer number without physically counting ("pencil-whipping"), which requires separate audit checks.

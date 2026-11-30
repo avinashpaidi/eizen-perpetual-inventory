@@ -1,22 +1,162 @@
-# Gap Prediction Architecture & Model Notes (`docs/GAP_MODELS.md` — Module 04)
+# Gap Prediction Architecture and Model Notes (`docs/GAP_MODELS.md` - Module 04)
 
-## 1. Multi-Horizon Forecasting Strategy (Days 1 to 14)
-To schedule a rolling 7-day count plan (within a 14-day visibility window), we use a **Direct Multi-Horizon Strategy** rather than recursive auto-regression:
-* **Why Direct Beats Recursive:** Recursive rollouts require feeding predicted `book_soh` and predicted `sales_obs` back into the model for days `t+2 ... t+14`. Any error in day `t+1` compounds across the horizon. Direct horizon heads condition on known-future calendar/promotional schedules (`dow`, `is_weekend`, `promo_flag`, `display_flag`), cumulative drift (`days_since_count`, `cusum_pos`), and uncensored demand forecasts (`demand_hat_uncensored`).
-* **Two-Stage Decomposition (`p+, p-` and `mu+, mu-`):** Separate calibrated classifiers estimate phantom inventory probability (`p+`) and ghost shortage probability (`p-`), while conditional MAE regressors estimate unit gap size (`mu+`, `mu-`) given a material gap exists. This prevents zero-inflation shrinkage and allows direct isotonic probability calibration before multiplying by dollar losses in the economic value tree.
+# 1. Multi-Horizon Forecasting Strategy (Days 1 to 14)
 
-## 2. Training & Evaluation Under MNAR Labels
-* **Training Correction (IPW):** Historical cycle counts are Missing-Not-At-Random (MNAR) because the legacy policy audited Class A fast movers roughly every 30 days and Class C slow movers every 90 days. We weight training samples by clipped Inverse Propensity Weights (`1 / P(Counted | ABC_class)`), preventing the model from ignoring slow-moving high-margin items.
-* **Dual Evaluation Protocol:** We report metrics on both (a) **all test days (`days 550..728`)** using ground-truth simulator labels and (b) the **unbiased 90-day compliance slice** (`days_since_count >= 89`), which mirrors what a real retail data science team can measure in production without ground-truth shelf visibility.
-* **Decision-Aligned Metric (`Precision@250`):** Because 240 usable daily labour minutes cover roughly 200–250 SKU counts per day, `Precision@250` directly measures what fraction of the store's daily audit capacity hits a genuine material gap.
+The objective is to prepare a rolling 7-day inventory counting plan within a 14-day prediction window. For this, we use a Direct Multi-Horizon Forecasting approach instead of recursive forecasting.
 
-## 3. Simplicity Check (DLinear) & Scale Trade-Off at 2,000 Stores
-* **DLinear vs. Temporal Fusion Transformer:** Including `DLinear` (Zeng et al., 2023) verifies whether explicit moving-average trend/seasonal linear decomposition captures most of the temporal signal. While `DLinear` is fast and competitive on stationary drift, **Multi-Head LightGBM** and **Temporal Fusion Transformer (TFT)** outperform it when non-linear interactions occur—such as `book_soh > 0` combined with a multi-day `zero_streak` during a promotional display or a sudden regime shift (Day 400 HBA theft surge).
-* **Production Architecture at 2,000 Stores (`1.12 Billion` SKU-Day-Horizon Rows):**
-  * Running full deep-transformer inference across `2,000 stores × 40,000 SKUs × 14 horizons = 1.12 billion rows` every night is too expensive for marginal accuracy gains.
-  * **Recommended Production Pattern:** Train a **Temporal Fusion Transformer** teacher model weekly on a stratified sample of stores to capture cross-category temporal attention patterns, **distil** its soft probability targets (`p+, p-`) into a **LightGBM student model** with Isotonic calibration, and run nightly batch scoring in LightGBM (~12 minutes on a single 32-core node for 1.12B rows).
+--------------------------------------
+Why Direct Forecasting?
 
-## 4. Failure Modes & Mitigations
-1. **Regime Shifts (Day 400 HBA Theft Wave):** After Day 400, Health & Beauty theft jumps abruptly. Models relying purely on static category priors under-predict until recent compliance counts accumulate. Sequential `cusum_pos` and rolling 14-day residual features adapt within 7–10 days without waiting for full model retraining.
-2. **Slow-Mover Identification Ceiling:** On SKUs selling <0.3 units/day, 3–4 days of zero sales carry low statistical power. Post-hoc isotonic calibration shrinks overconfident probabilities on ultra-sparse SKUs so the optimiser does not waste labour chasing random dry spells.
-3. **Training-Label Feedback Loop:** Once the optimiser replaces the legacy ABC policy, future training labels come only from high-risk SKUs chosen by the model. In production, we reserve **5% of daily count minutes (~12 SKUs/day)** for stratified random exploration counts so the training pipeline continues receiving unbiased labels.
+In recursive forecasting, the model predicts the next day's values and uses those predictions as inputs to predict subsequent days. For example, predicted `book_soh` and `sales_obs` for day t+1 are fed back into the model to predict days t+2 through t+14.
+
+The problem with this approach is that prediction errors can accumulate over time. An incorrect prediction on the first day can affect predictions for all subsequent days.
+
+Direct forecasting avoids this dependency. Each prediction horizon uses available information such as calendar and promotional schedules (`dow`, `is_weekend`, `promo_flag`, `display_flag`), cumulative inventory drift (`days_since_count`, `cusum_pos`), and uncensored demand forecasts (`demand_hat_uncensored`). This allows the model to predict each future day without depending on previously predicted values.
+
+-----------------------------------------------
+
+Two-Stage Prediction Approach (`p+`, `p-`, `mu+`, `mu-`)
+
+We divide gap prediction into two parts.
+
+First, separate classification models estimate:
+- `p+`: Probability of phantom inventory, where the system shows more stock than is physically available.
+- `p-`: Probability of ghost inventory, where physical stock exists but is missing from the system records.
+
+Next, separate regression models estimate the expected gap size:
+- `mu+`: Expected number of phantom inventory units, provided a material gap exists.
+- `mu-`: Expected number of ghost inventory units, provided a material gap exists.
+
+This separation is useful because most SKU-day observations have no material inventory gap. Training a single regression model on all observations can lead to predictions that are too close to zero. By separating gap detection from gap-size estimation, we can identify the probability of a gap independently of its expected size.
+
+We also apply isotonic calibration to the predicted probabilities before using them in the economic value calculation. This helps ensure that the probabilities used for prioritising inventory counts are reliable.
+
+# 2. Training and Evaluation Under MNAR Labels
+
+Training Correction Using Inverse Probability Weighting (IPW)
+
+Historical inventory gap labels are not available for every SKU and every day because physical inventory is observed only when a cycle count is performed.
+
+The existing counting policy follows an ABC classification:
+- Class A items are counted approximately every 30 days.
+- Class C items are counted approximately every 90 days.
+
+As a result, the available training labels are Missing Not At Random (MNAR). Frequently counted products contribute more observations, while slow-moving products may have fewer observations.
+
+To reduce this bias, we use Inverse Probability Weighting (IPW). Each training observation receives a weight based on the inverse probability of that SKU being counted:
+
+`IPW = 1 / P(Counted | ABC_class)`
+
+The weights are clipped to prevent extremely large values from dominating the training process. This gives relatively more importance to observations from less frequently counted products, including slow-moving items with potentially high margins.
+-------------------------
+Evaluation on Two Different Test Sets
+
+We evaluate the models using two approaches.
+
+1. All test days (`days 550-728`):
+
+   We calculate performance across the complete test period using the ground-truth inventory gap labels available from the simulator. This provides an overall assessment of how accurately the models identify inventory gaps.
+
+2. Unbiased 90-day compliance slice (`days_since_count >= 89`):
+
+   We separately evaluate the models on observations where at least 89 days have passed since the previous count. This provides an additional evaluation under a counting condition that resembles the real-world situation in which physical inventory information is available only through scheduled compliance counts.
+
+Reporting both results helps us understand overall model performance as well as performance under the constraints of actual inventory auditing.
+--------------------
+
+Decision-Based Evaluation: Precision@250
+
+The store has approximately 240 usable labour minutes available each day for inventory counting. This is sufficient to audit roughly 200-250 SKUs.
+
+Therefore, instead of evaluating the model only through conventional classification metrics, we use Precision@250.
+
+This metric measures how many of the top 250 SKUs selected by the model actually have a material inventory gap.
+
+For example, if 200 out of the 250 selected SKUs have genuine inventory gaps, Precision@250 is 80%.
+
+This metric directly connects model performance with the available daily counting capacity.
+
+# 3. DLinear Comparison and Scaling to 2,000 Stores
+
+Comparing DLinear with More Complex Models
+
+We include DLinear (Zeng et al., 2023) as a simpler forecasting model to understand whether moving-average decomposition and linear trend modelling can capture most of the temporal patterns in inventory data.
+
+DLinear is computationally efficient and can perform well when inventory patterns are relatively stable and the underlying trends are approximately linear.
+
+However, inventory behaviour is not always linear. For example:
+- A product may have positive book stock but experience several consecutive days of zero recorded sales.
+- Promotional displays may influence sales and inventory gaps simultaneously.
+- Sudden changes in theft patterns can alter inventory behaviour.
+- Different combinations of inventory and demand conditions may produce non-linear relationships.
+
+In these situations, Multi-Head LightGBM and Temporal Fusion Transformer (TFT) can capture more complex relationships than DLinear.
+
+The comparison helps determine whether the additional complexity of these models provides sufficient improvement over a simpler baseline.
+
+Production Architecture for 2,000 Stores
+
+Consider a retail network with:
+- 2,000 stores
+- 40,000 SKUs per store
+- 14 prediction horizons
+
+The total number of SKU-day-horizon combinations would be:
+
+`2,000 x 40,000 x 14 = 1.12 billion rows`
+
+Running a large deep learning model across all these combinations every night would require substantial computational resources. The additional accuracy may not justify the increased inference cost.
+
+We therefore propose a two-model architecture.
+
+1. Teacher model - Temporal Fusion Transformer (TFT):
+
+   A TFT model is trained weekly using a stratified sample of stores. It learns temporal patterns and relationships across different product categories. Its predicted probabilities for phantom and ghost inventory (`p+`, `p-`) are used as soft targets.
+
+2. Student model - LightGBM:
+
+   A LightGBM model is trained using the original training data along with the soft probability targets generated by the TFT model. This process is known as knowledge distillation.
+
+   Isotonic calibration is then applied to the LightGBM probability predictions to improve their reliability.
+
+   The LightGBM model is used for nightly batch inference across all stores because it is considerably more efficient to run at this scale.
+
+Based on our implementation estimates, scoring 1.12 billion rows could take approximately 12 minutes on a single 32-core machine. This estimate would need to be verified through production benchmarking.
+
+This architecture aims to retain much of the predictive capability of the TFT model while keeping daily inference computationally manageable.
+
+# 4. Failure Modes and Mitigation Strategies
+
+1. Sudden Changes in Inventory Patterns (Day 400 HBA Theft Wave)
+
+One important challenge is a sudden change in inventory behaviour.
+
+In our simulation, theft in the Health and Beauty (HBA) category increases sharply after Day 400. Models that depend mainly on historical category-level averages may initially underestimate the inventory gaps because the new pattern is different from what they observed during training.
+
+To address this, we use sequential monitoring features such as `cusum_pos` and rolling 14-day residuals.
+
+These features help identify persistent differences between expected and observed inventory behaviour. As new deviations appear, the model can adjust its predictions without waiting for a complete retraining cycle.
+
+In the simulation, this approach helps the model respond to the change within approximately 7-10 days.
+
+2. Identifying Slow-Moving Products
+
+Slow-moving products create another challenge. For SKUs with average sales below 0.3 units per day, observing zero sales for three or four consecutive days does not necessarily indicate an inventory problem.
+
+Such products naturally experience long periods without sales. Therefore, a model may incorrectly interpret a normal period of low activity as a potential inventory gap.
+
+We use isotonic probability calibration to reduce overconfident predictions for these products. This helps prevent the counting optimiser from allocating limited labour resources to products that have low evidence of a genuine inventory problem.
+
+3. Training Label Feedback Loop
+
+Once the model-based counting strategy replaces the existing ABC-based policy, most physical inventory observations will come from SKUs selected by the model.
+
+This creates a potential feedback problem. Since the model preferentially selects high-risk products, future training data may contain fewer observations from products that the model considers low risk.
+
+Over time, the model may become less capable of identifying problems in products that are rarely selected for counting.
+
+To address this issue, we reserve 5% of the daily counting capacity for random inventory checks across different SKU categories.
+
+With approximately 240 labour minutes available each day, this corresponds to roughly 12 SKU counts per day.
+
+These randomly selected counts provide additional observations from products outside the model's usual selections. The resulting data can be used to update the training dataset and reduce selection bias in future model versions.
